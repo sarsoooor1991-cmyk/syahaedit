@@ -1,0 +1,674 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./src/output.css" rel="stylesheet">
+  <link href="allrestaurants.css" rel="stylesheet">
+
+  <style>
+  [dir="rtl"] .cat-badge { left: auto; right: 1rem; }
+</style>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+</head>
+<body>
+
+<!-- Navbar (Responsive) -->
+<nav class="  w-full z-50 bg-teal-700">
+  <div class="mx-auto max-w-8xl px-4">
+    <div class="flex items-center h-16">
+<!-- Left: Logo + My Account Icon -->
+<div class="flex items-center gap-4 flex-1">
+  <!-- Logo (صورة فقط بدون رابط) -->
+  <img src="img/logo as a mask.png" alt="Siyahatna logo"
+       class="w-10 h-10 rounded-full"
+       data-i18n-attr="alt:brand_alt">
+         <span class="text-white text-xl font-bold" data-i18n="brand_aria">Siyahatna</span>
+
+  <!-- My Account Icon -->
+  <a href="account.html" class="text-white p-2 rounded-full hover:bg-white/20 transition-colors">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M5.121 17.804A12.035 12.035 0 0112 15c2.636 0 5.088.85 7.121 2.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  </a>
+</div>
+      <!-- centered links -->
+     <ul class="hidden md:flex items-center justify-center gap-8 border-t border-b border-white/40 py-1 flex-1">
+  <li class="nav-item opacity-0 translate-y-2 transition-all duration-500 will-change-transform">
+    <a href="index.html" class="nav-link relative px-2 py-1 text-white font-medium transition-colors duration-300 hover:text-yellow-400
+                      after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-full after:bg-yellow-400
+                      after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100">
+      <span data-i18n="nav_home">Home</span>
+    </a>
+  </li>
+  <li class="nav-item opacity-0 translate-y-2 transition-all duration-500 will-change-transform">
+    <a href="plan.html" class="nav-link relative px-2 py-1 text-white font-medium transition-colors duration-300 hover:text-yellow-400
+                      after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-full after:bg-yellow-400
+                      after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100">
+      <span data-i18n="nav_categories">Travel itinerary</span>
+    </a>
+  </li>
+  <li class="nav-item opacity-0 translate-y-2 transition-all duration-500 will-change-transform">
+    <a href="about.html" class="nav-link relative px-2 py-1 text-white font-medium transition-colors duration-300 hover:text-yellow-400
+                      after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-full after:bg-yellow-400
+                      after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100">
+      <span data-i18n="nav_about">About</span>
+    </a>
+  </li>
+  <li class="nav-item opacity-0 translate-y-2 transition-all duration-500 will-change-transform">
+    <a href="contactus.html" class="nav-link relative px-2 py-1 text-white font-medium transition-colors duration-300 hover:text-yellow-400
+                      after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-full after:bg-yellow-400
+                      after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100">
+      <span data-i18n="nav_deals">Contact us</span>
+    </a>
+  </li>
+</ul>
+
+
+     <!-- Right: Auth (md+) -->
+<div class="hidden md:flex justify-end items-center gap-3 flex-1">
+ <!-- Language Dropdown Desktop -->
+<div class="relative">
+  <button id="langBtnDesktop"
+          class="flex items-center gap-2 px-4 py-1.5 bg-white text-black rounded-lg font-medium hover:bg-yellow-400 transition"
+          aria-haspopup="true" aria-expanded="false">
+    <span data-i18n="lang_btn">Language</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+  <div id="langMenuDesktop" class="absolute right-0 mt-2 w-32 rounded-lg bg-white shadow-lg ring-1 ring-black/5 hidden z-50">
+    <a href="#" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" data-lang="en">English</a>
+    <a href="#" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" data-lang="ar">العربية</a>
+  </div>
+</div>
+
+
+  <a href="register.html"
+  class="inline-block px-4 py-1.5 bg-white text-black rounded-lg font-medium hover:bg-yellow-400 transition"
+  data-i18n="nav_register">
+  Register
+</a>
+  <a href="login.html"
+  class="px-4 py-1.5 border border-white text-white rounded-lg font-medium 
+         hover:bg-yellow-400 hover:text-black transition inline-block text-center"
+  data-i18n="nav_login">
+  Log in
+</a>
+
+</div>
+
+      <!-- Mobile: Hamburger -->
+      <button id="navToggle" class="md:hidden ml-auto inline-flex items-center justify-center p-2 rounded-lg border border-white/40 text-white"
+              aria-label="Open menu" aria-expanded="false">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+<div id="mobileMenu" class="md:hidden hidden">
+  <div class="bg-black/90 border-t border-white/10">
+    <div class="px-4 py-4 space-y-2">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-white/90 hover:bg-white/10" data-i18n="nav_home">Home</a>
+      <a href="plan.html" class="block px-3 py-2 rounded-md text-white/90 hover:bg-white/10" data-i18n="nav_categories">Travel itinerary</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-white/90 hover:bg-white/10" data-i18n="nav_about">About</a>
+      <a href="contactus.html" class="block px-3 py-2 rounded-md text-white/90 hover:bg-white/10" data-i18n="nav_deals">Contact us</a>
+
+      <!-- Language Dropdown Mobile -->
+      <div class="relative">
+        <button id="langBtnMobile"
+                class="w-full flex items-center justify-between px-4 py-2 bg-white text-black rounded-lg font-medium hover:bg-yellow-400 transition"
+                aria-haspopup="true" aria-expanded="false">
+          <span data-i18n="lang_btn">Language</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="langMenuMobile"
+             class="absolute left-0 right-0 mt-2 rounded-lg bg-white shadow-lg ring-1 ring-black/5 hidden">
+          <a href="#" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" data-lang="en">English</a>
+          <a href="#" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100" data-lang="ar">العربية</a>
+        </div>
+      </div>
+
+      <div class="pt-3 flex items-center gap-2">
+       <a href="register.html"
+  class="flex-1 px-4 py-2 bg-white text-black rounded-lg font-medium hover:bg-yellow-400 hover:text-black transition inline-block text-center"
+  data-i18n="nav_register">
+  Register
+</a>
+       <a href="login.html"
+  class="flex-1 px-4 py-2 border border-white text-white rounded-lg font-medium 
+         hover:bg-yellow-400 hover:text-black transition inline-block text-center"
+  data-i18n="nav_login">
+  Log in
+</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Edit Day Page (Tailwind Only) -->
+ 
+<div class="min-h-screen bg-gradient-to-b from-slate-50 via-white to-sky-100/40">
+  <!-- Top Bar -->
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 py-6">
+    <div class="rounded-3xl border border-sky-100/70 bg-white/70 backdrop-blur-xl
+                shadow-[0_10px_30px_-18px_rgba(2,132,199,0.45)] p-5 sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Edit Itinerary Day
+          </div>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+            Edit Day Plan
+          </h1>
+          <p class="mt-1 text-sm text-slate-600">
+            Update activities, notes, and cost — then save changes.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btnCancel"
+            class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">
+            Cancel
+          </button>
+
+          <button id="btnExport"
+            class="rounded-2xl border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-50">
+            Export PDF
+          </button>
+
+          <button id="btnSave"
+            class="rounded-2xl bg-teal-600 px-5 py-2 text-sm font-black text-white hover:bg-teal-700 shadow-[0_14px_30px_-18px_rgba(13,148,136,0.8)]">
+            Save Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary chips -->
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-slate-500">Day</div>
+          <div class="mt-1 flex items-center gap-2">
+            <input id="dayNumber" type="number" min="1"
+              class="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-200"
+              value="1"/>
+            <span class="text-sm text-slate-600">of trip</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-slate-500">Date</div>
+          <input id="dayDate" type="date"
+            class="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-200"/>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-slate-500">City</div>
+          <input id="dayCity" type="text" placeholder="e.g., Riyadh"
+            class="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-200"/>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-slate-500">Estimated Cost (SAR)</div>
+          <input id="dayCost" type="number" min="0" step="50" value="1200"
+            class="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-200"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+      <!-- Left: Day switcher (optional) -->
+      <aside class="lg:col-span-3">
+        <div class="rounded-3xl border border-sky-100/70 bg-white/70 backdrop-blur-xl p-5
+                    shadow-[0_10px_30px_-18px_rgba(2,132,199,0.35)]">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-slate-900">Days</h2>
+            <button id="btnRegenerate"
+              class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+              Regenerate
+            </button>
+          </div>
+
+          <div class="mt-4 space-y-2" id="daysList">
+            <!-- Example items -->
+            <button data-day="1"
+              class="w-full rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-left hover:bg-emerald-100">
+              <div class="text-xs font-bold text-emerald-700">Day 1</div>
+              <div class="mt-1 font-black text-slate-900">Riyadh</div>
+              <div class="text-xs text-slate-600">Arrival / Light plan</div>
+            </button>
+
+            <button data-day="2"
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left hover:bg-slate-50">
+              <div class="text-xs font-bold text-slate-500">Day 2</div>
+              <div class="mt-1 font-black text-slate-900">AlUla</div>
+              <div class="text-xs text-slate-600">Full day activities</div>
+            </button>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="text-xs font-bold text-slate-500">Notes</div>
+            <p class="mt-2 text-sm text-slate-700">
+              Tip: keep Day 1 lighter if arrival is late.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Editor -->
+      <main class="lg:col-span-9">
+        <div class="rounded-3xl border border-sky-100/70 bg-white/70 backdrop-blur-xl p-5 sm:p-6
+                    shadow-[0_10px_30px_-18px_rgba(2,132,199,0.35)]">
+
+          <!-- Notes input -->
+          <div class="mb-6">
+            <label class="text-xs font-black text-slate-600">Day Notes</label>
+            <textarea id="dayNotes" rows="2" placeholder="e.g., Keep it light due to arrival."
+              class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800
+                     focus:outline-none focus:ring-2 focus:ring-sky-200"></textarea>
+          </div>
+
+          <!-- Sections grid -->
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+            <!-- Morning -->
+            <section class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-slate-900">Morning</h3>
+                <button class="btnAdd rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-black text-white hover:bg-teal-700"
+                        data-slot="morning">
+                  + Add
+                </button>
+              </div>
+
+              <div class="mt-4 space-y-2" id="list-morning"></div>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Example: breakfast, museum, short tour.
+              </p>
+            </section>
+
+            <!-- Afternoon -->
+            <section class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-slate-900">Afternoon</h3>
+                <button class="btnAdd rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-black text-white hover:bg-teal-700"
+                        data-slot="afternoon">
+                  + Add
+                </button>
+              </div>
+
+              <div class="mt-4 space-y-2" id="list-afternoon"></div>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Example: city walk, local market, lunch.
+              </p>
+            </section>
+
+            <!-- Evening -->
+            <section class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-slate-900">Evening</h3>
+                <button class="btnAdd rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-black text-white hover:bg-teal-700"
+                        data-slot="evening">
+                  + Add
+                </button>
+              </div>
+
+              <div class="mt-4 space-y-2" id="list-evening"></div>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Example: dinner, coffee lounge, show.
+              </p>
+            </section>
+
+          </div>
+
+          <!-- Footer actions -->
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="text-sm text-slate-600">
+              <span class="font-black text-slate-900">Tip:</span> Keep activities short and family-friendly.
+            </div>
+
+            <div class="flex gap-2">
+              <button id="btnReset"
+                class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">
+                Reset Day
+              </button>
+              <button id="btnSave2"
+                class="rounded-2xl bg-teal-600 px-5 py-2 text-sm font-black text-white hover:bg-teal-700">
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast"
+             class="fixed bottom-6 right-6 hidden rounded-2xl border border-emerald-200 bg-white px-4 py-3
+                    shadow-[0_18px_40px_-20px_rgba(16,185,129,0.6)]">
+          <div class="text-sm font-black text-emerald-700">Saved ✅</div>
+          <div class="text-xs text-slate-600">Your day plan has been updated.</div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== Minimal JS  ======
+  const STORAGE_KEY = "trip_plan_day_edit_demo";
+
+  const els = {
+    dayNumber: document.getElementById("dayNumber"),
+    dayDate: document.getElementById("dayDate"),
+    dayCity: document.getElementById("dayCity"),
+    dayCost: document.getElementById("dayCost"),
+    dayNotes: document.getElementById("dayNotes"),
+    toast: document.getElementById("toast"),
+    listMorning: document.getElementById("list-morning"),
+    listAfternoon: document.getElementById("list-afternoon"),
+    listEvening: document.getElementById("list-evening"),
+    btnSave: document.getElementById("btnSave"),
+    btnSave2: document.getElementById("btnSave2"),
+    btnReset: document.getElementById("btnReset"),
+    btnCancel: document.getElementById("btnCancel"),
+  };
+
+  const defaultData = {
+    dayNumber: 1,
+    date: "",
+    city: "Riyadh",
+    cost: 1200,
+    notes: "Keep it light due to arrival.",
+    activities: {
+      morning: ["Breakfast spot", "Museum visit"],
+      afternoon: ["City walk", "Local market"],
+      evening: ["Dinner reservation", "Coffee lounge"]
+    }
+  };
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : defaultData;
+    } catch {
+      return defaultData;
+    }
+  }
+
+  function save(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function toast() {
+    els.toast.classList.remove("hidden");
+    setTimeout(() => els.toast.classList.add("hidden"), 1500);
+  }
+
+  function rowTemplate(text, onDelete) {
+    const wrap = document.createElement("div");
+    wrap.className = "group flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2";
+
+    const drag = document.createElement("span");
+    drag.className = "select-none text-slate-400 text-lg leading-none";
+    drag.textContent = "⋮⋮";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = text || "";
+    input.placeholder = "Activity title...";
+    input.className =
+      "w-full bg-transparent text-sm font-bold text-slate-800 outline-none";
+
+    const del = document.createElement("button");
+    del.className =
+      "rounded-xl border border-slate-200 bg-white px-2 py-1 text-xs font-black text-slate-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 opacity-0 group-hover:opacity-100 transition";
+    del.textContent = "Delete";
+    del.onclick = onDelete;
+
+    wrap.appendChild(drag);
+    wrap.appendChild(input);
+    wrap.appendChild(del);
+
+    return { wrap, input };
+  }
+
+  function renderList(container, items) {
+    container.innerHTML = "";
+    const inputs = [];
+
+    items.forEach((t, idx) => {
+      const { wrap, input } = rowTemplate(t, () => {
+        items.splice(idx, 1);
+        render();
+      });
+      container.appendChild(wrap);
+      inputs.push(input);
+    });
+
+    return inputs;
+  }
+
+  let state = load();
+
+  function render() {
+    els.dayNumber.value = state.dayNumber;
+    els.dayDate.value = state.date || "";
+    els.dayCity.value = state.city || "";
+    els.dayCost.value = state.cost ?? 0;
+    els.dayNotes.value = state.notes || "";
+
+    // render lists + keep refs to inputs for collecting
+    state._inputs = {
+      morning: renderList(els.listMorning, state.activities.morning),
+      afternoon: renderList(els.listAfternoon, state.activities.afternoon),
+      evening: renderList(els.listEvening, state.activities.evening),
+    };
+  }
+
+  function collect() {
+    state.dayNumber = Number(els.dayNumber.value || 1);
+    state.date = els.dayDate.value || "";
+    state.city = els.dayCity.value || "";
+    state.cost = Number(els.dayCost.value || 0);
+    state.notes = els.dayNotes.value || "";
+
+    // read inputs
+    ["morning","afternoon","evening"].forEach(slot => {
+      const vals = state._inputs[slot].map(i => i.value.trim()).filter(Boolean);
+      state.activities[slot] = vals;
+    });
+
+    return state;
+  }
+
+  // Add buttons
+  document.querySelectorAll(".btnAdd").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const slot = btn.getAttribute("data-slot");
+      state.activities[slot].push("");
+      render();
+      // focus last input
+      setTimeout(() => {
+        const arr = state._inputs[slot];
+        arr[arr.length - 1]?.focus();
+      }, 0);
+    });
+  });
+
+  function doSave() {
+    const data = collect();
+    save(data);
+    toast();
+  }
+
+  els.btnSave.onclick = doSave;
+  els.btnSave2.onclick = doSave;
+
+  els.btnReset.onclick = () => {
+    state = JSON.parse(JSON.stringify(defaultData));
+    render();
+  };
+
+  els.btnCancel.onclick = () => {
+    history.back();
+  };
+
+  render();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<footer class="relative overflow-hidden bg-teal-700 text-white px-6 py-16 min-h-[600px]">
+  <div class="pointer-events-none absolute inset-0">
+    <div class="absolute -top-28 -left-24 w-[34rem] h-[34rem] rounded-full bg-emerald-100/35 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-[30rem] h-[30rem] rounded-full bg-amber-100/40 blur-3xl"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,.07),transparent_60%)]"></div>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-4 lg:px-6">
+    <!-- المحتوى -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center sm:text-start">
+      <!-- Logo / Brand -->
+      <div class="footer-brand-wrap flex flex-col items-center sm:items-start" data-reveal="left">
+        <div class="h-20 w-20 rounded-full bg-black grid place-items-center mb-3">
+          <img src="img/logo as a mask.png" alt="Siyahatna logo"
+               data-i18n-attr="alt:footer_logo_alt" class="h-20 w-20">
+        </div>
+        <span class="footer-brand text-3xl font-extrabold tracking-widest text-white hover:drop-shadow-[0_0_12px_rgba(250,204,21,0.45)]" data-i18n="brand_aria">
+          Siyahatna
+        </span>
+      </div>
+
+      <!-- Pages -->
+      <div data-reveal="right">
+        <h4 class="mb-4 text-base font-bold">
+          <a href="#" class="ink-underline hover:text-yellow-400" data-i18n="footer_categories">All Categories</a>
+        </h4>
+        <ul class="space-y-2">
+          <li><a data-i18n="footer_restaurants" class="font-bold ink-underline hover:text-yellow-400" href="Allrestaurants.html">Restaurants</a></li>
+          <li><a data-i18n="footer_cafe" class="font-bold ink-underline hover:text-yellow-400" href="Allrestaurants.html">Cafe</a></li>
+          <li><a data-i18n="footer_supermarkets" class="font-bold ink-underline hover:text-yellow-400" href="supermarket1.html">Supermarket</a></li>
+          <li><a data-i18n="footer_hotels" class="font-bold ink-underline hover:text-yellow-400" href="hotel-1.html">Hotels</a></li>
+          <li><a data-i18n="footer_parks" class="font-bold ink-underline hover:text-yellow-400" href="parks1.html">Parks</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div data-reveal="left">
+        <h4 class="mb-4 text-base font-bold">
+          <a href="#" class="ink-underline hover:text-yellow-400" data-i18n="footer_contact">Contact</a>
+        </h4>
+        <ul class="space-y-2">
+          <li>
+            <a href="mailto:Support123@gmail.com" class="font-bold ink-underline hover:text-yellow-400" data-i18n="footer_email">
+              <bdi>Email: Support123@gmail.com</bdi>
+            </a>
+          </li>
+          <li>
+            <a href="tel:12345678" class="font-bold ink-underline hover:text-yellow-400" data-i18n="footer_phone1">
+              <bdi>Phone 1: 12345678</bdi>
+            </a>
+          </li>
+          <li>
+            <a href="tel:3455765433345" class="font-bold ink-underline hover:text-yellow-400" data-i18n="footer_phone2">
+              <bdi>Phone 2: 3455765433345</bdi>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Policies -->
+      <div data-reveal="right">
+        <h4 class="mb-4 text-base font-bold">
+          <a href="#" class="ink-underline hover:text-yellow-400" data-i18n="footer_policies">Policies</a>
+        </h4>
+        <ul class="space-y-2">
+          <li><a data-i18n="footer_guidelines" class="font-bold ink-underline hover:text-yellow-400" href="#">Community Guidelines</a></li>
+          <li><a data-i18n="footer_terms" class="font-bold ink-underline hover:text-yellow-400" href="#">Terms of Use</a></li>
+          <li><a data-i18n="footer_privacy" class="font-bold ink-underline hover:text-yellow-400" href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Download app -->
+    <!-- Download app -->
+<div class="mt-12 text-center" data-reveal="left">
+  <h4 class="mb-2 text-base font-bold text-center">
+    <a href="#" class="ink-underline hover:text-yellow-400 inline-block" data-i18n="footer_download">
+      Download Our App
+    </a>
+  </h4>
+
+  <p data-i18n="footer_download_desc" class="text-white/70 text-sm mb-4 font-bold">
+    Get the Latest Version of our Apps
+  </p>
+
+  <div class="flex justify-center gap-4">
+    <a href="#" class="ink-underline">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+           alt="Google Play" class="h-10" data-i18n-attr="alt:footer_google_alt">
+    </a>
+    <a href="#" class="ink-underline">
+      <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+           alt="App Store" class="h-10" data-i18n-attr="alt:footer_apple_alt">
+    </a>
+  </div>
+</div>
+
+
+    <!-- Divider -->
+    <div class="mt-12 mb-3 border-t border-white/10" data-reveal="right"></div>
+
+    <!-- حقوق النشر -->
+ <div class="pt-4 w-full text-center sm:text-center text-sm text-white/60 font-bold" data-reveal="right" data-i18n="footer_rights">
+  © 2025 Siyahatna. All rights reserved.
+</div>
+  </div>
+</footer>
+
+ 
+</body>
+</html>
+
+
